@@ -22,9 +22,10 @@ const PRESERVED_CLOSE_STATUSES = new Set([
   'REJECTED_REWORK'
 ]);
 
-const uploadDir = path.join(__dirname, 'public', 'uploads');
-fs.mkdirSync(uploadDir, { recursive: true });
-
+const uploadDir = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, 'public', 'uploads');
+  fs.mkdirSync(uploadDir, { recursive: true });
 const uploadPdf = multer({
   storage: multer.diskStorage({
     destination: (_req, _file, cb) => cb(null, uploadDir),
@@ -580,6 +581,7 @@ app.post('/api/auth/change-password', requireAuth, (req, res, next) => {
 });
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint API tidak ditemukan.' }));
+app.use('/uploads', express.static(uploadDir));
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.use((error, req, res, next) => {
@@ -598,9 +600,12 @@ app.use((error, req, res, next) => {
 setInterval(() => {
   try { db.prepare('DELETE FROM sessions WHERE expires <= ?').run(Date.now()); } catch (e) { console.error('Session cleanup:', e.message); }
 }, 60 * 60 * 1000).unref();
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Unit Monitoring System berjalan di http://localhost:${PORT}`);
+    console.log(`Database: ${absoluteDbFile}`);
+    console.log('Akun demo awal tersedia dengan password: demo123');
+  });
+}
 
-app.listen(PORT, HOST, () => {
-  console.log(`Unit Monitoring System berjalan di http://localhost:${PORT}`);
-  console.log(`Database: ${absoluteDbFile}`);
-  console.log('Akun demo awal tersedia dengan password: demo123');
-});
+module.exports = app;

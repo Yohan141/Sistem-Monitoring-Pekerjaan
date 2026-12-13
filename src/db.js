@@ -4,7 +4,8 @@ const Database = require('better-sqlite3');
 const bcrypt = require('bcryptjs');
 
 const projectRoot = path.join(__dirname, '..');
-const dbFile = process.env.DB_FILE || './data/unit-monitoring.sqlite';
+const defaultDb = process.env.VERCEL ? '/tmp/unit-monitoring.sqlite' : './data/unit-monitoring.sqlite';
+const dbFile = process.env.DB_FILE || defaultDb;
 const absoluteDbFile = path.isAbsolute(dbFile) ? dbFile : path.join(projectRoot, dbFile);
 fs.mkdirSync(path.dirname(absoluteDbFile), { recursive: true });
 
