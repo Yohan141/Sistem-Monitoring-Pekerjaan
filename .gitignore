@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+public/uploads/*
+!public/uploads/.gitkeep

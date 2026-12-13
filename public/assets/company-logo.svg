@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="title desc">
+<title id="title">Placeholder logo perusahaan</title><desc id="desc">Logo sementara berwarna merah dan biru, siap diganti dengan logo perusahaan.</desc>
+<rect width="320" height="220" rx="22" fill="#ffffff"/>
+<path d="M62 145V78l34-28 34 28v67h-22V91l-12-10-12 10v54z" fill="#1f5da8"/>
+<path d="M134 145V78l34-28 34 28v67h-22V91l-12-10-12 10v54z" fill="#d52b36"/>
+<path d="M220 80h38v18h-38zM220 110h38v18h-38z" fill="#1f5da8"/>
+<text x="160" y="183" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="3" fill="#52647a">LOGO PERUSAHAAN</text>
+</svg>
